@@ -28,18 +28,20 @@ import * as fontkit from 'fontkit';
 const KOREN = path.resolve(import.meta.dirname, '..');
 const PISMA = path.join(KOREN, 'nastroje', '.pisma');
 
-// Vaha 500 pro „Za", 600 pro „Kninicky", 700 pro favicon. Kazda vaha ma dva
+// Vaha 300 pro „Za", 600 pro „Kninicky", 700 pro favicon. Kazda vaha ma dva
 // podsoubory: latin ma vsechna pismena krome „c" s hackem, to je jen
 // v latin-ext.
 //
-// „Kninicky" bylo do prosince 2026 v 700. Tym ho chtel o kousek tensi —
-// vybiralo se z obou vah vykreslenych vedle sebe v hlavicce. Favicon
-// zustava v 700: na 16 pixelech by tensi tah zeslabl do sede smouhy.
+// Do prosince 2026 bylo „Za" v 500 a „Kninicky" v 700. Tym chtel „Kninicky"
+// o stupen tensi a „Za" o dva — vybiralo se vzdy z vah vykreslenych vedle
+// sebe v hlavicce. „Za" je ted lehke a „Kninicky" nese hlavni vahu napisu.
+// Favicon zustava v 700: na 16 pixelech by tensi tah zeslabl do sede smouhy.
+const VAHA_ZA = 300;
 const VAHA_JMENA = 600;
 
 const REZY_KE_STAZENI = [
-  ['latin', 500],
-  ['latin-ext', 500],
+  ['latin', 300],
+  ['latin-ext', 300],
   ['latin', 600],
   ['latin-ext', 600],
   ['latin', 700],
@@ -65,7 +67,7 @@ const rez = (podmnozina, vaha) =>
   fontkit.openSync(path.join(PISMA, `montserrat-${podmnozina}-${vaha}.woff`));
 
 const REZY = {
-  500: { latin: rez('latin', 500), ext: rez('latin-ext', 500) },
+  300: { latin: rez('latin', 300), ext: rez('latin-ext', 300) },
   600: { latin: rez('latin', 600), ext: rez('latin-ext', 600) },
   700: { latin: rez('latin', 700), ext: rez('latin-ext', 700) },
 };
@@ -160,8 +162,8 @@ const HLAVICKA = `<!-- Zastupne logo. Vygenerovano skriptem nastroje/logo.mjs - 
  */
 function logo({ velikost = 150 } = {}) {
   const prostrkani = velikost * 0.03;
-  const za = sazba('ZA', 500, velikost, prostrkani);
-  const mezislovi = sazba('ZA ', 500, velikost, prostrkani).sirka;
+  const za = sazba('ZA', VAHA_ZA, velikost, prostrkani);
+  const mezislovi = sazba('ZA ', VAHA_ZA, velikost, prostrkani).sirka;
   const jmeno = sazba('KNÍNIČKY', VAHA_JMENA, velikost, prostrkani);
 
   // Okraj kolem napisu. Bez nej by se cárky nad „í" a nozicka „y" dotykaly
