@@ -253,12 +253,18 @@ const jsouNavrhy = zamery.some((z) => z.data.stav === 'navrh');
     padding-block: var(--mezera-sekce);
   }
 
+  /* Na /mapa/ je tohle `<h2>`, ale čte se jako nadpis celé stránky,
+     takže má stejnou velikost jako `<h1>` jinde — na přání týmu. */
   .mapa-nadpis {
     max-width: 22ch;
+    font-size: var(--text-nadpis-stranky);
   }
 
+  /* Přes celou šířku stránky — na přání týmu, stejně jako na úvodní
+     stránce. Globální `.perex` má doraz `--sirka-textu`, který tu ruší. */
   .mapa-perex {
     margin-top: 0.9rem;
+    max-width: none;
   }
 
   /* Stejný jazyk jako `.mapa-vystraha`, jen v tlumené barvě — není to

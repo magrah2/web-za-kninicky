@@ -120,6 +120,11 @@
   /* --- Typografická škála ----------------------------------------------- */
   --text-hero: clamp(2.6rem, 8vw, 5.5rem);
   --text-nadpis-1: clamp(2rem, 5vw, 3.25rem);
+  /* Hlavní nadpis webové stránky — o stupeň menší než `--text-nadpis-1`,
+     na přání týmu po volbách, a na všech stránkách stejný. `--text-nadpis-1`
+     zůstává kvůli letáku a inzerci, jejichž heslo stojí v `<h1>`
+     a zmenšení by jim posunulo sazbu. */
+  --text-nadpis-stranky: clamp(1.75rem, 4.5vw, 2.75rem);
   --text-nadpis-2: clamp(1.4rem, 3vw, 2rem);
   --text-nadpis-3: clamp(1.1rem, 2vw, 1.3rem);
   --text-velky: clamp(1.05rem, 2vw, 1.3rem);

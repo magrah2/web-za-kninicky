@@ -30,7 +30,6 @@ const sObsahem = await Promise.all(
   popis="Naše priority pro Kníničky — oblasti, ve kterých chceme městskou část posunout."
 >
   <div class="pruh">
-    <p class="nadtitulek">Naše priority</p>
     <h1 class="nadpis">Co chceme v Kníničkách změnit</h1>
     {/* Počet oblastí se nepíše natvrdo. Kdyby v textu stálo „Pět oblastí"
         a někdo šestou přidal, věta by lhala — a nikdo by si toho nevšiml,
@@ -77,17 +76,22 @@ const sObsahem = await Promise.all(
 </Zaklad>
 
 <style>
-  /* Šířka textového sloupce celé stránky — o půldruhého centimetru větší než
-     běžný text webu, na přání týmu: odrážky programu jsou dlouhá souvětí
-     a v základní šířce se každá lámala o řádek víc. Drží ji úvodní věta,
-     shrnutí oblastí i odrážky, aby měly stejně dlouhý řádek. Jinde na webu
-     platí `--sirka-textu` dál, aby se běžný text četl po zhruba 70 znacích. */
+  /* Šířka textového sloupce celé stránky — výrazně širší než běžný text
+     webu (`--sirka-textu`), na přání týmu: odrážky jsou dlouhá souvětí
+     a v úzkém sloupci se táhly přes mnoho řádků. Drží ji úvodní věta,
+     shrnutí oblastí i odrážky, aby měly stejně dlouhý řádek. Stejná šířka
+     je u textu zpráv na /aktuality/, aby se obě stránky četly stejně. */
   .pruh {
-    --sirka-bloku: calc(var(--sirka-textu) + 1.5cm);
+    --sirka-bloku: 60rem;
   }
 
+  /* Bez dorazu šířky a bez vyrovnávání řádků: na přání týmu stojí nadpis
+     na počítači na jednom řádku, stejně jako na úvodní stránce. `balance`
+     z globálních stylů by ho jinak rozdělil na dva stejně dlouhé. Na mobilu
+     se zalomí sám, protože se tam na řádek nevejde. Velikost je společná
+     všem stránkám (`--text-nadpis-stranky` v zaklad.css). */
   .nadpis {
-    max-width: 20ch;
+    text-wrap: wrap;
   }
 
   .uvod {

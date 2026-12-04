@@ -82,6 +82,14 @@ h4 {
 h1 {
   font-size: var(--text-nadpis-1);
 }
+
+/* Nadpis stránky webu. Přes `#obsah` (to je `<main>` v `Zaklad.astro`),
+   aby se netýkal letáku a inzerce — ty mají vlastní rozvržení a do téhle
+   velikosti zasahovat nesmí. ID zároveň přebije velikosti, které si
+   stránky dřív nastavovaly samy, takže nadpis nemůže nikde ujet. */
+#obsah h1 {
+  font-size: var(--text-nadpis-stranky);
+}
 h2 {
   font-size: var(--text-nadpis-2);
 }

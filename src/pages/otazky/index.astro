@@ -53,12 +53,11 @@ const pripravene = await Promise.all(
 ---
 
 <Zaklad
-  titulek="Otázky a odpovědi"
+  titulek="Ptáte se, odpovídáme"
   popis="Dotazy, které padly na volební debatě a které nám lidé poslali e-mailem, i s našimi odpověďmi a podklady ke stažení."
 >
   <div class="pruh">
-    <p class="nadtitulek">Ptáte se, odpovídáme</p>
-    <h1 class="nadpis">Otázky a odpovědi</h1>
+    <h1 class="nadpis">Ptáte se, odpovídáme</h1>
     <p class="perex uvod">
       Děkujeme všem, kdo přišli na volební debatu, a za otázky, které tam
       padly — díky nim víme, co je pro vás v Kníničkách důležité a co je
@@ -116,10 +115,11 @@ const pripravene = await Promise.all(
   }
 
   /* Perex má nad sebou vlastní mezeru: `.perex` ji globálně nemá a nadpis
-     s ním jinak splývá do jednoho bloku. */
+     s ním jinak splývá do jednoho bloku. Jde přes celou šířku stránky —
+     na přání týmu, stejně jako na /lide/ a /mapa/. */
   .uvod {
     margin-top: clamp(1rem, 2.5vw, 1.6rem);
-    max-width: 60ch;
+    max-width: none;
   }
 
   /* Druhý odstavec úvodu má menší mezeru než ta pod nadpisem: patří k tomu

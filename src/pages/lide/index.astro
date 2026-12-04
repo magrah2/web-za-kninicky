@@ -28,10 +28,9 @@ const sObsahem = await Promise.all(
   popis={`Lidé ${OBEC_Z}, kteří kandidují do ${ZASTUPITELSTVO}. Architektka, lékař, ekonomka, technik, studentka i jednatelé firem.`}
 >
   <div class="pruh">
-    <p class="nadtitulek">Náš tým</p>
-    <h1>{POCET_SLOVY.charAt(0).toUpperCase() + POCET_SLOVY.slice(1)} lidí, kteří tady žijí</h1>
+    <h1 class="nadpis">{POCET_SLOVY.charAt(0).toUpperCase() + POCET_SLOVY.slice(1)} lidí, kteří tady žijí</h1>
     <p class="perex uvod">
-      Kliknutím na kohokoliv se dozvíte víc.
+      Představujeme Vám náš tým. Kliknutím na kohokoliv se dozvíte víc.
     </p>
 
     {/* ---------- Mřížka ---------- */}
@@ -136,8 +135,11 @@ const sObsahem = await Promise.all(
 </Zaklad>
 
 <style>
+  /* Přes celou šířku stránky — na přání týmu. Globální `.perex` má doraz
+     `--sirka-textu`, který tu ruší. */
   .uvod {
     margin-top: 1rem;
+    max-width: none;
   }
 
   /* ---------- Mřížka ---------- */

@@ -33,7 +33,6 @@ const SITE = [
 >
   <div class="pruh kontakt">
     <div>
-      <p class="nadtitulek">Kontakt</p>
       <h1>Ozvěte se nám</h1>
       <p class="perex uvod">
         Máte dotaz, nápad, nebo vás něco v Kníničkách štve? Napište nám.
@@ -77,20 +76,19 @@ const SITE = [
 </Zaklad>
 
 <style>
+  /* Jeden sloupec přes celou šířku. Dřív tu byly dva (1,4 : 1), jenže druhý
+     zůstal prázdný a levý sloupec pak lámal úvodní větu, kterou tým chtěl
+     mít na jednom řádku. */
   .kontakt {
     display: grid;
     gap: clamp(2rem, 5vw, 3.5rem);
   }
 
-  @media (min-width: 860px) {
-    .kontakt {
-      grid-template-columns: 1.4fr 1fr;
-      align-items: start;
-    }
-  }
-
+  /* Bez dorazu šířky z globálního `.perex` — na přání týmu stojí věta
+     na počítači na jednom řádku. Na mobilu se zalomí sama. */
   .uvod {
     margin-top: 1rem;
+    max-width: none;
   }
 
   .velky-email {
@@ -99,7 +97,9 @@ const SITE = [
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
-    font-size: clamp(1.2rem, 3.4vw, 1.9rem);
+    /* Menší než dřív (až 1,9rem), na přání týmu — adresa přebíjela
+       nadpis stránky. */
+    font-size: clamp(1.1rem, 2.6vw, 1.45rem);
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--inkoust);
