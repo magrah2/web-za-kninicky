@@ -28,11 +28,20 @@ import * as fontkit from 'fontkit';
 const KOREN = path.resolve(import.meta.dirname, '..');
 const PISMA = path.join(KOREN, 'nastroje', '.pisma');
 
-// Vaha 500 pro „Za", 700 pro „Kninicky". Kazda vaha ma dva podsoubory:
-// latin ma vsechna pismena krome „c" s hackem, to je jen v latin-ext.
+// Vaha 500 pro „Za", 600 pro „Kninicky", 700 pro favicon. Kazda vaha ma dva
+// podsoubory: latin ma vsechna pismena krome „c" s hackem, to je jen
+// v latin-ext.
+//
+// „Kninicky" bylo do prosince 2026 v 700. Tym ho chtel o kousek tensi —
+// vybiralo se z obou vah vykreslenych vedle sebe v hlavicce. Favicon
+// zustava v 700: na 16 pixelech by tensi tah zeslabl do sede smouhy.
+const VAHA_JMENA = 600;
+
 const REZY_KE_STAZENI = [
   ['latin', 500],
   ['latin-ext', 500],
+  ['latin', 600],
+  ['latin-ext', 600],
   ['latin', 700],
   ['latin-ext', 700],
 ];
@@ -57,6 +66,7 @@ const rez = (podmnozina, vaha) =>
 
 const REZY = {
   500: { latin: rez('latin', 500), ext: rez('latin-ext', 500) },
+  600: { latin: rez('latin', 600), ext: rez('latin-ext', 600) },
   700: { latin: rez('latin', 700), ext: rez('latin-ext', 700) },
 };
 
@@ -152,7 +162,7 @@ function logo({ velikost = 150 } = {}) {
   const prostrkani = velikost * 0.03;
   const za = sazba('ZA', 500, velikost, prostrkani);
   const mezislovi = sazba('ZA ', 500, velikost, prostrkani).sirka;
-  const jmeno = sazba('KNÍNIČKY', 700, velikost, prostrkani);
+  const jmeno = sazba('KNÍNIČKY', VAHA_JMENA, velikost, prostrkani);
 
   // Okraj kolem napisu. Bez nej by se cárky nad „í" a nozicka „y" dotykaly
   // hrany obrazku a pri zaobleni nebo oriznuti by se ustrihly.
