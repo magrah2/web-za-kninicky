@@ -63,6 +63,12 @@
   /* Hlavní barva webu — nadpisy, odkazy, tlačítka, ohraničení. */
   --sedozelena: #517359;        /* plochy, ikony, výplně */
   --sedozelena-text: #37543f;   /* jako text (kontrast 7,4 : 1 na papíru) */
+  /* Barva slova „Kníničky" v logu a podkladu zvýrazněné záložky „Aktuality"
+     — na přání týmu stejná, aby hlavička držela jednu zelenou. Leží na půl
+     cesty mezi `--sedozelena` a `--sedozelena-text`. Logo ji má v SVG
+     natvrdo (nastroje/logo.mjs), protože se načítá přes <img>; když se
+     mění tady, musí se změnit i tam. Bílá na ní 7,3 : 1. */
+  --sedozelena-tmava: #3e5e47;
   --sedozelena-jemna: #e0eae1;  /* podklady štítků a zvýraznění */
   /* Světlá varianta na tmavý pás. Dřív byla natvrdo na třech místech
      v `zaklad.css` (#8fc4ec, #7fb4dd) — a přesně proto se při změně

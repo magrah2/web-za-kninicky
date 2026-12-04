@@ -53,7 +53,7 @@ const jeAktivni = (cil: string) => zdeCesta.endsWith(cil.replace(/\/+$/, ''));
         <img
           src={odkaz('/logo.svg')}
           alt={`${NAZEV} — úvodní stránka`}
-          width="1056"
+          width="1054"
           height="154"
           fetchpriority="high"
         />
@@ -132,10 +132,12 @@ const jeAktivni = (cil: string) => zdeCesta.endsWith(cil.replace(/\/+$/, ''));
   /* Logo a doplněk drží u sebe. `center` srovná dvouřádkový doplněk na střed
      loga. `baseline` tu nefunguje: účaří obrázku je jeho spodní hrana, takže
      doplněk sedal pod logo místo vedle něj. */
+  /* Mezera mezi logem a doplňkem je dvojnásobná proti původním 0,7rem —
+     na přání týmu, doplněk se s nápisem slíval do jednoho bloku. */
   .znacka {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
+    gap: 1.4rem;
     min-width: 0;
   }
 
@@ -234,18 +236,23 @@ const jeAktivni = (cil: string) => zdeCesta.endsWith(cil.replace(/\/+$/, ''));
     border-bottom-color: var(--sedozelena);
   }
 
-  /* Zelený obdélníček. Bílá na `--sedozelena` má kontrast 5,3 : 1 — stejně
-     jako hlavní tlačítko, odkud je ta dvojice barev vzatá. Značková zelená
-     `--zelena` by pod bílým textem spadla pod normu, proto tu není. */
+  /* Zelený obdélníček ve stejné tmavé šedozelené jako slovo „Kníničky"
+     v logu — na přání týmu, aby hlavička držela jednu zelenou. Bílá na ní
+     má 7,3 : 1. Značková zelená `--zelena` by pod bílým textem spadla pod
+     normu, proto tu není.
+
+     Při najetí se obdélníček zesvětlí, ne ztmaví: o stupeň tmavší
+     `--sedozelena-text` se od podkladu skoro neliší (1,15 : 1) a nebylo
+     by poznat, že na odkaz člověk míří. */
   .hlavicka nav a.zvyraznena {
-    background: var(--sedozelena);
+    background: var(--sedozelena-tmava);
     color: #fff;
     border-radius: var(--radius-maly);
     font-weight: 600;
   }
 
   .hlavicka nav a.zvyraznena:hover {
-    background: var(--sedozelena-text);
+    background: var(--sedozelena);
     color: #fff;
   }
 
@@ -351,8 +358,12 @@ const jeAktivni = (cil: string) => zdeCesta.endsWith(cil.replace(/\/+$/, ''));
   /* Jemné pozadí z řádku výš je specifičtější než `.hlavicka nav a.zvyraznena`,
      takže by zelený obdélníček při najetí zbělel a text by zmizel. */
   .nabidka-uzka nav a.zvyraznena,
-  .nabidka-uzka nav a.zvyraznena:hover,
   .nabidka-uzka nav a.zvyraznena[aria-current='page'] {
+    background: var(--sedozelena-tmava);
+    color: #fff;
+  }
+
+  .nabidka-uzka nav a.zvyraznena:hover {
     background: var(--sedozelena);
     color: #fff;
   }

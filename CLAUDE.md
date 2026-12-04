@@ -80,7 +80,7 @@ přepočítat, ne hádat.
 
 **Zelená `#5bae39` je barva značky.** Má na světlém pozadí kontrast jen
 2,9 : 1 — **na text se nikdy nesmí použít**, od toho je `--zelena-text`.
-Platí to i v logu: „Za" je proto tmavší zelenou.
+Platí to i v logu: „Kníničky" je proto tmavou šedozelenou.
 
 **Švestková `--svestkova` (`#66175c`) je jediná barva mimo zelenou škálu.**
 Je vzatá z fialových šatů na společné fotce a přibyla po volbách na přání
@@ -110,7 +110,14 @@ zatím nemá co označit a proti podkladu se vybírat nemusela.
 klipartů.** Co v soustavě je:
 
 - **Logo** (`nastroje/logo.mjs`) — jen nápis „Za Kníničky", žádný obrázek.
-  „Za" je zelené, „Kníničky" tmavě šedozelené. Obrázková značka (kruh
+  „Za" je šedé (`#6b766f`) a lehkým řezem (300), „Kníničky" tmavě
+  šedozelené (`#3e5e47`, o stupeň tmavší než `--sedozelena`) a polotučné
+  (600). „Z" a „A" se dole dotýkají — spodní rameno „Z" přechází v nožku
+  „A". Do prosince 2026 bylo „Za" zelené, „Kníničky" tmavě šedé a obojí
+  tučnější a volně prostrkané; tým barvy prohodil, písmo ztenčil a „ZA"
+  stáhl k sobě. Odstíny i míra přisunutí se vybíraly z variant vykreslených
+  vedle sebe — šedá světlejší než `#78837c` (3,5 : 1) už na mobilu bledne.
+  Obrázková značka (kruh
   se zeleným břehem nad modrou hladinou) tu byla do přeladění webu do
   šedozelené; syté modré jezírko v hlavičce pak bylo jediné, co do palety
   nepatřilo.

@@ -76,15 +76,28 @@ const REZY = {
  * Barvy se do SVG musi zapsat natvrdo — logo se nacita pres <img>, kam se
  * promenne z CSS nedostanou. Odpovidaji tokenum v src/styles/tokeny.css.
  *
- * Zelena je `--zelena-text`, ne logova `--zelena`: ta ma na svetlem pozadi
- * kontrast 2,9 : 1 a napis je text, at uz je ulozeny jako cesty nebo ne.
+ * „Kninicky" je `--sedozelena-tmava` (#3e5e47) — o stupen tmavsi nez hlavni
+ * barva webu, na pul cesty k `--sedozelena-text`. Vybiralo se ze tri odstinu
+ * vykreslenych vedle sebe. Stejnou barvu ma podklad zvyraznene zalozky
+ * „Aktuality" v hlavicce; kdyz se meni tady, musi se zmenit i token
+ * v src/styles/tokeny.css. Na papiru 6,4 : 1. Logova `--zelena` by nesla:
+ * 2,9 : 1.
  *
- * Seda je zamerne o dost tmavsi nez zelena (8,7 : 1 proti 5,2 : 1 na bile).
- * Kdyz mely oba odstiny stejnou svetlost, lisila se slova jen odstinem —
- * v odstinech sedi, na malem logu a pro barvoslepe splynula v jedno slovo.
+ * Seda u „Za" je svetlejsi, aby predlozka ustoupila a nazev obce vynikl.
+ * Na papiru ma 4,2 : 1. Vybiralo se ze ctyr odstinu vedle sebe: tym
+ * nejdriv vzal svetlejsi #78837c (3,5 : 1) a po ztmaveni „Kninicky" ho
+ * chtel o stupen tmavsi, aby slova nebyla od sebe tolik daleko. Svetlejsi
+ * nez #78837c ne: varianta s 2,8 : 1 byla na mobilu u tenkeho rezu 300
+ * bleda.
+ *
+ * Slova se od sebe lisi svetlosti (seda je svetlejsi) i silou pisma (300
+ * proti 600), takze splynout nemuzou ani barvoslepym.
  */
-const ZELENA_TEXT = '#3d7a24'; // „Za"
-const SEDA = '#444e48';        // „Kníničky" — sedá s nadechem do zelena, at sedne do palety
+// Do prosince 2026 bylo „Za" zelene (`--zelena-text`) a „Kninicky" tmave
+// sede (#444e48). Tym barvy prohodil, zelenou vzal z navigace a ztmavil
+// a sedou zesvetlil.
+const SEDOZELENA = '#3e5e47'; // „Kníničky"
+const SEDA = '#6b766f';      // „Za" — seda s nadechem do zelena, at sedne do palety
 
 /**
  * Vysazi text na cesty.
@@ -153,7 +166,7 @@ const HLAVICKA = `<!-- Zastupne logo. Vygenerovano skriptem nastroje/logo.mjs - 
      Project Authors, licence SIL Open Font License 1.1. -->`;
 
 /**
- * Napis „ZA KNÍNIČKY" — „ZA" zelene, „KNÍNIČKY" sede.
+ * Napis „ZA KNÍNIČKY" — „ZA" sede, „KNÍNIČKY" zelene.
  *
  * Verzalkami na prani tymu. Verzalky potrebuji kladne prostrkani: pismo je
  * kernene pro mala pismena a bez nej se v celych verzalkach slova slepi.
@@ -162,8 +175,24 @@ const HLAVICKA = `<!-- Zastupne logo. Vygenerovano skriptem nastroje/logo.mjs - 
  */
 function logo({ velikost = 150 } = {}) {
   const prostrkani = velikost * 0.03;
-  const za = sazba('ZA', VAHA_ZA, velikost, prostrkani);
-  const mezislovi = sazba('ZA ', VAHA_ZA, velikost, prostrkani).sirka;
+
+  // „Z" a „A" se dotykaji — na prani tymu. Spodni rameno „Z" konci tam, kde
+  // zacina leva nozicka „A", obe na uctarii. Poloha „A" se proto nebere
+  // z prostrkani, ale z obalek obou pismen: jakakoliv pevna hodnota by se
+  // pri zmene rezu rozjela a pismena by se bud nedotkla, nebo prekryla.
+  // Prekryv 0,02 em je tam schvalne: obalka „Z" sahá o kousek dal nez konec
+  // spodniho ramene (presahuje ho horni rameno), takze pri dotyku obalek
+  // mezi pismeny zustala viditelna mezirka. Vybiralo se ze ctyr hodnot
+  // vykreslenych ve zvetsenem vyrezu — 0,02 je prvni, kde rameno plynule
+  // prechazi v nozicku; vic uz nozicku zasouva do ramene.
+  const z = sazba('Z', VAHA_ZA, velikost);
+  const a = sazba('A', VAHA_ZA, velikost);
+  const posunA = z.obalka.maxX - a.obalka.minX - velikost * 0.02;
+  const za = { obalka: spoj(z.obalka, posun(a.obalka, posunA)) };
+  // Mezera mezi slovy je o 0,08 em vetsi nez bezna mezera — na prani tymu,
+  // po stazeni „ZA" k sobe se slova opticky slepovala. Vybiralo se ze ctyr
+  // velikosti vykreslenych vedle sebe; vetsi uz logo trhaly na dve slova.
+  const mezislovi = posunA + a.sirka + prostrkani + sazba(' ', VAHA_ZA, velikost, prostrkani).sirka + velikost * 0.08;
   const jmeno = sazba('KNÍNIČKY', VAHA_JMENA, velikost, prostrkani);
 
   // Okraj kolem napisu. Bez nej by se cárky nad „í" a nozicka „y" dotykaly
@@ -177,8 +206,9 @@ function logo({ velikost = 150 } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sirka} ${vyska}" role="img" aria-label="Za Kníničky">
 ${HLAVICKA}
   <g transform="translate(${(okraj - o.minX).toFixed(2)} ${(okraj - o.minY).toFixed(2)})">
-    <path fill="${ZELENA_TEXT}" d="${za.d}"/>
-    <path fill="${SEDA}" transform="translate(${mezislovi.toFixed(2)} 0)" d="${jmeno.d}"/>
+    <path fill="${SEDA}" d="${z.d}"/>
+    <path fill="${SEDA}" transform="translate(${posunA.toFixed(2)} 0)" d="${a.d}"/>
+    <path fill="${SEDOZELENA}" transform="translate(${mezislovi.toFixed(2)} 0)" d="${jmeno.d}"/>
   </g>
 </svg>
 `;
@@ -208,8 +238,8 @@ function znak() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Za Kníničky">
 ${HLAVICKA}
   <g transform="translate(${posunX.toFixed(2)} ${posunY.toFixed(2)}) scale(${meritko.toFixed(4)})">
-    <path fill="${ZELENA_TEXT}" d="${z.d}"/>
-    <path fill="${SEDA}" transform="translate(${z.sirka.toFixed(2)} 0)" d="${k.d}"/>
+    <path fill="${SEDA}" d="${z.d}"/>
+    <path fill="${SEDOZELENA}" transform="translate(${z.sirka.toFixed(2)} 0)" d="${k.d}"/>
   </g>
 </svg>
 `;
