@@ -16,7 +16,7 @@ Web je statický — žádný server, žádná databáze, žádné cookies ani m
 | Složka | Co obsahuje |
 |---|---|
 | `src/content/kandidati/` | **Kandidáti** — jeden soubor na člověka, tady se vyplňují medailonky |
-| `src/content/program/` | **Program** — jedna oblast na soubor, odrážky na stránce `/program/` |
+| `src/content/program/` | **Program** — jedna oblast na soubor, odrážky na stránce `/priority/` (stará adresa `/program/` přesměrovává) |
 | `src/content/zamery/` | **Body na mapě záměrů** — jeden soubor na místo |
 | `src/content/otazky/` | **Otázky a odpovědi** — jeden soubor na dotaz, stránka `/otazky/` |
 | `public/dokumenty/` | Dokumenty ke stažení (projektová dokumentace, zápisy), které se přikládají k odpovědím |

@@ -135,9 +135,9 @@ try {
 
   // --- Program ------------------------------------------------------------
   // Podrobne rozpisy za tlacitkem "Chci vedet vic" na prani tymu zmizely,
-  // vcetne stranek /program/<oblast>/. Zbyva zkontrolovat, ze na /program/
+  // vcetne stranek /program/<oblast>/. Zbyva zkontrolovat, ze na /priority/
   // je kazda oblast vypsana i s odrazkami — to je ted cely program.
-  await stranka.goto(`${ADRESA}program/`, { waitUntil: 'networkidle' });
+  await stranka.goto(`${ADRESA}priority/`, { waitUntil: 'networkidle' });
   await stranka.waitForTimeout(300);
   const oblasti = await stranka.locator('.oblast').count();
   overit('program ma nekolik oblasti', true, oblasti >= 2);

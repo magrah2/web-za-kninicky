@@ -10,6 +10,9 @@ const TISKOVE_PODKLADY = [
   '/inzerce-na-sirku/',
   '/inzerce-na-sirku-2/',
   '/inzerce-na-sirku-3/',
+  // Není tisková, ale do sitemapy nepatří ze stejného důvodu: je to jen
+  // přesměrování ze staré adresy na `/priority/` (src/pages/program.astro).
+  '/program/',
 ];
 
 // Draft běží na GitHub Pages v podsložce, ostrý web na vlastní doméně v kořeni.
