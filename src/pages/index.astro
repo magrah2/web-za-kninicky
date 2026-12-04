@@ -11,11 +11,8 @@ import { Image } from 'astro:assets';
 import spolecnaFotka from '../assets/spolecna-fotka.jpg';
 import {
   NAZEV,
-  HESLO_ZACATEK,
-  HESLO_KONEC,
   ZASTUPITELSTVO,
   POCET_ZASTUPITELU,
-  POCET_SLOVY,
 } from '../lib/strana';
 
 const program = (await getCollection('program')).sort((a, b) => a.data.poradi - b.data.poradi);
@@ -44,9 +41,9 @@ const posledniOtazky = (vybrane.length > 0 ? vybrane : zverejneneOtazky).slice(0
 
 /*
  * Nejnovější aktuality — dvě, jen nadpis a datum. Celá zpráva patří
- * na /aktuality/, tady by z ní byla zeď textu. Pás stojí hned pod úvodem:
- * po volbách je to to nejčerstvější, co web má. Když ještě nic zveřejněné
- * není, pás se nevykreslí — prázdný nadpis by vypadal jako chyba.
+ * na /aktuality/, tady by z ní byla zeď textu. Stojí v úvodu vedle fotky:
+ * po volbách je to to nejčerstvější, co web má. Víc než dvě by úvod
+ * natáhly tak, že by fotka vedle nich musela ořezat lidi po stranách.
  */
 const posledniAktuality = (await getCollection('aktuality'))
   .filter((z) => z.data.stav === 'overeno')
@@ -88,106 +85,72 @@ const prvni = kandidati.slice(0, 6);
   bezOdsazeni
 >
   {/* ---------- Hero ---------- */}
+  {/* Po volbách na přání týmu: místo hesla „Povídejte, my nasloucháme"
+      a představení sdružení („Jsme sdružení nezávislých kandidátů…") stojí
+      vlevo od fotky nejnovější aktuality. Web přestal být volební a první,
+      co má člověk vidět, je, co se v Kníničkách děje. Text představení je
+      v historii gitu, kdyby se měl vrátit. */}
   <section class="hero">
 
     <div class="pruh hero-vnitrek">
-      <div class="hero-text">
-        <h1 class="hero-claim">
-          <span class="hero-claim-zacatek">{HESLO_ZACATEK}</span>
-          <span class="hero-claim-konec">{HESLO_KONEC}</span>
-        </h1>
+      {/* Nadpis první úrovně stránka mít musí — čtečky obrazovky a vyhledávače
+          podle něj poznají, o čem je. Vidět ale být nemusí: název sdružení
+          stojí o pár pixelů výš v hlavičce. */}
+      <h1 class="vizualne-skryte">{NAZEV}</h1>
 
-        {/* Text dodal tým — není to placeholder. „Kníničky" je tu natvrdo,
-            protože `strana.ts` má jen tvary „v Kníničkách" a „z Kníniček";
-            první pád by se z nich poskládat nedal. */}
-        <div class="hero-perex">
-          <p>
-            Jsme sdružení nezávislých kandidátů, kterým leží na srdci, aby se Kníničky
-            staly místem přívětivým pro všechny – bez ohledu na věk, zájmy nebo to, jak
-            dlouho tu žijí. Naši kandidátku proto tvoří lidé různých generací a pohledů
-            na svět.
-          </p>
-          <p>
-            Jsme realisté a víme, že ne vždy lze vyhovět všemu a všem. Ale jen pokud
-            budeme mít ucelenější představu o vašich potřebách a obavách, můžeme dělat
-            lepší rozhodnutí. Pojďte s námi více komunikovat – my vám budeme naslouchat
-            a vysvětlovat, proč a jak věci řešíme.
-          </p>
-        </div>
+      <div class="hero-aktuality">
+        <h2>Aktuality</h2>
 
+        {posledniAktuality.length > 0 ? (
+          <ul class="otazky-seznam">
+            {posledniAktuality.map((z) => (
+              <li>
+                <a href={odkaz(`/aktuality/#aktualita-${z.id}`)}>
+                  <time class="aktuality-datum" datetime={z.data.datum.toISOString().slice(0, 10)}>
+                    {formatDatum.format(z.data.datum)}
+                  </time>
+                  <span class="otazky-text">{z.data.titulek}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          /* Prázdný seznam pod nadpisem by vypadal jako chyba. */
+          <p class="hero-prazdne">Zatím tu nic není. První zprávy se tu objeví brzy.</p>
+        )}
+
+        <p class="hero-vse">
+          <a class="tlacitko tlacitko-vedlejsi" href={odkaz('/aktuality/')}>
+            Všechny aktuality →
+          </a>
+        </p>
       </div>
 
-      {/* Společná fotka kandidátky. Dřív tu stálo logo — to je pryč: od chvíle,
-          kdy je z něj jen nápis, opakovalo totéž, co je o pár pixelů výš
-          v hlavičce.
-
-          Ořezává se jen po stranách, nikdy shora ani zdola: lidé stojí v řadě
-          a vodorovný ořez by uřízl hlavy nebo nohy. */}
+      {/* Společná fotka kandidátky. Ořezává se jen po stranách, nikdy shora
+          ani zdola: lidé stojí v řadě a vodorovný ořez by uřízl hlavy
+          nebo nohy. */}
       <Image
         class="hero-foto"
         src={spolecnaFotka}
         alt={`Kandidáti sdružení ${NAZEV}`}
         widths={[640, 960, 1280]}
-        sizes="(max-width: 899px) 92vw, 640px"
+        sizes="(max-width: 899px) 92vw, 580px"
         loading="eager"
         fetchpriority="high"
         decoding="async"
       />
-
-      {/* Tlačítka stojí VEDLE `.hero-text`, ne v něm, a je to schválně: fotka
-          vpravo se výškou srovnává s textovým blokem a tlačítka se do té
-          výšky počítat nemají. Kdyby zůstala uvnitř, fotka by se natáhla
-          až pod ně a musela by se víc ořezat. Na mřížce sedí v druhém řádku
-          prvního sloupce, tedy přesně pod textem. */}
-      <div class="hero-tlacitka">
-        <a class="tlacitko tlacitko-hlavni" href={odkaz('/aktuality/')}>Aktuality</a>
-        <a class="tlacitko tlacitko-vedlejsi" href={odkaz('/priority/')}>Naše priority →</a>
-      </div>
     </div>
 
   </section>
 
-  {/* ---------- Aktuality ---------- */}
-  {posledniAktuality.length > 0 && (
-    <section class="sekce aktuality">
-      <div class="pruh">
-        <div class="otazky-hlava">
-          <div>
-            <p class="nadtitulek">Co je nového</p>
-            <h2>Aktuality</h2>
-          </div>
-          <a class="tlacitko tlacitko-vedlejsi" href={odkaz('/aktuality/')}>
-            Všechny aktuality →
-          </a>
-        </div>
-
-        <ul class="otazky-seznam">
-          {posledniAktuality.map((z) => (
-            <li>
-              <a href={odkaz(`/aktuality/#aktualita-${z.id}`)}>
-                <time class="aktuality-datum" datetime={z.data.datum.toISOString().slice(0, 10)}>
-                  {formatDatum.format(z.data.datum)}
-                </time>
-                <span class="otazky-text">{z.data.titulek}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
-
   {/* ---------- Kdo jsme ---------- */}
   <section class="sekce">
-    <div class="pruh dvojice">
-      <div>
-        <p class="nadtitulek">Kdo jsme</p>
-        <h2>{POCET_SLOVY.charAt(0).toUpperCase() + POCET_SLOVY.slice(1)} lidí, kteří tady žijí</h2>
-      </div>
+    <div class="pruh">
+      <h2>Kdo jsme</h2>
       {/* Text dodal tým — není to placeholder. */}
-      <div class="dvojice-text">
+      <div class="kdo-text">
         <p>
-          Za kandidátkou <span class="nazev-strany">{NAZEV}</span> stojí pestrá skupina lidí,
+          Za uskupením <span class="nazev-strany">{NAZEV}</span> stojí pestrá skupina lidí,
           které spojuje jedno – chuť
           starat se o místo, kde žijeme. Najdete mezi námi lidi nejrůznějších profesí
           i generací: od studentky přes rodiče malých i velkých dětí až po prarodiče
@@ -204,7 +167,6 @@ const prvni = kandidati.slice(0, 6);
   {/* ---------- Program ---------- */}
   <section class="sekce program" id="program">
     <div class="pruh">
-      <p class="nadtitulek">Naše priority</p>
       <h2 class="program-nadpis">Co chceme v Kníničkách změnit</h2>
 
       {/* Počet sloupců se řídí počtem oblastí. Napsaný v CSS natvrdo by po
@@ -266,7 +228,6 @@ const prvni = kandidati.slice(0, 6);
   <section class="sekce pas-noc zamery">
     <div class="pruh zamery-vnitrek">
       <div>
-        <p class="nadtitulek">Mapa záměrů</p>
         {/* Totéž, co je nad mapou na `/mapa/` (MapaZameru.astro). Opsané je to
             schválně: úvodní stránka mapu nevkládá, jen na ni odkazuje, takže
             nemá odkud text vzít. Když se mění, mění se na obou místech.
@@ -274,9 +235,9 @@ const prvni = kandidati.slice(0, 6);
             Dřív tu stálo „Placeholder. Mapa Kníniček je připravená, body na ni
             teprve doplníme" — to přestalo platit ve chvíli, kdy na mapě body
             přibyly. */}
-        <h2>Naše priority nejsou jen sliby na&nbsp;papíře.</h2>
+        <h2>Mapa záměrů</h2>
         <p class="perex">
-          Jsou to místa, kolem kterých každý den procházíte – a u každého víme přesně,
+          Naše priority nejsou jen sliby na&nbsp;papíře. Jsou to místa, kolem kterých každý den procházíte – a u každého víme přesně,
           co a jak chceme zlepšit.
         </p>
         <p class="zamery-tlacitko">
@@ -291,8 +252,7 @@ const prvni = kandidati.slice(0, 6);
     <div class="pruh">
       <div class="lide-hlava">
         <div>
-          <p class="nadtitulek">Náš tým</p>
-          <h2>Naši kandidáti</h2>
+          <h2>Náš tým</h2>
         </div>
         <a class="tlacitko tlacitko-vedlejsi" href={odkaz('/lide/')}>Všech {POCET_ZASTUPITELU} →</a>
       </div>
@@ -321,7 +281,6 @@ const prvni = kandidati.slice(0, 6);
       <div class="pruh">
         <div class="otazky-hlava">
           <div>
-            <p class="nadtitulek">Ptáte se, odpovídáme</p>
             <h2>Otázky z debaty i z vašich e-mailů</h2>
           </div>
           <a class="tlacitko tlacitko-vedlejsi" href={odkaz('/otazky/')}>
@@ -422,10 +381,19 @@ const prvni = kandidati.slice(0, 6);
     padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3.25rem);
   }
 
-  /* `row-gap` je nula schválně. Mřížka má tři prvky (text, fotka, tlačítka)
-     a svislé rozestupy si mezi nimi drží samy prvky svým `margin-top` —
-     kdyby k tomu přibyla ještě mezera mřížky, sečetly by se a pod perexem
-     by vznikla díra. */
+  /* Skryté pro oko, ne pro čtečku. `display: none` by nadpis vzalo
+     i čtečkám, a kvůli nim tu je. */
+  .vizualne-skryte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* `row-gap` je nula schválně: svislé rozestupy si drží samy prvky svým
+     `margin-top`, a kdyby k nim přibyla mezera mřížky, sečetly by se. */
   .hero-vnitrek {
     position: relative;
     z-index: 1;
@@ -435,148 +403,70 @@ const prvni = kandidati.slice(0, 6);
     align-items: start;
   }
 
-  /* Na širokém displeji stojí fotka vedle textu. Na úzkém sjede pod něj —
-     nad claimem by odsunula dolů větu, kvůli které hero existuje. Pořadí
-     zařídí samo DOM, takže tu nejsou žádná pravidla `order`. */
-  /* Fotka dostává víc místa než text. Dál už se roztáhnout nemůže: perex má
-     doraz 42 ch (~410 px) a claim „Povídejte," je v hero velikosti přes
-     450 px široký, takže při užším levém sloupci by se začal lámat.
-
-     Fotka sedí v prvním řádku vedle textu, tlačítka v druhém pod textem.
-     Řádek je proto vysoký jako claim s perexem a `stretch` na tu výšku
-     natáhne i fotku — tlačítka se do ní nepočítají. */
+  /* Na širokém displeji aktuality vlevo, fotka vpravo. Na úzkém jde obojí
+     pod sebe v pořadí DOM — aktuality první, nejčerstvější věc má být to
+     první, co člověk na mobilu vidí. */
   @media (min-width: 900px) {
     .hero-vnitrek {
-      grid-template-columns: 1fr 1.3fr;
-      align-items: stretch;
+      grid-template-columns: 1.1fr 1fr;
     }
 
+    /* Fotka je na přání týmu menší než sloupec aktualit a drží vlastní
+       poměr stran. Natahovat ji na výšku aktualit by znamenalo ořezat lidi
+       po stranách — stojí v řadě, takže by z kraje přišli o ramena. */
     .hero-foto {
       grid-row: 1;
       grid-column: 2;
-      height: 100%;
-      /* Ořezává se po stranách, ne shora a zdola: lidé stojí v řadě a nahoře
-         mají nad hlavami stromy, dole dlažbu — vodorovný ořez by uřízl hlavy.
-         Skupina zabírá zhruba prostřední dvě třetiny snímku (16–76 % šířky),
-         takže symetrický ořez ji nezasáhne. */
-      object-fit: cover;
-    }
-
-    .hero-tlacitka {
-      grid-column: 1;
     }
   }
 
-  /* Na úzkém displeji je jeden sloupec a fotka patří až za tlačítka —
-     mezi perex a tlačítka by se vklínila a odtrhla výzvu od textu,
-     kvůli kterému tam je. */
   @media (max-width: 899px) {
     .hero-foto {
-      order: 1;
       margin-top: clamp(1.5rem, 5vw, 2.25rem);
     }
   }
 
-  /* Fotka si nese vlastní poměr stran, žádný `aspect-ratio` tu není —
-     `<Image>` zapisuje `width` a `height` z původního souboru, takže si
-     místo drží od začátku a stránka při načtení neposkočí.
+  .hero-aktuality h2 {
+    margin: 0;
+  }
 
-     Rohy jsou ostré. Zaoblení je na webu vyhrazené kartám a dlaždicím —
-     tedy plochám, které něco ohraničují; fotka je obsah, ne karta. */
+  /* Ve sloupci vedle fotky jsou zprávy pod sebou — dvě vedle sebe by
+     se do něj nevešly bez lámání nadpisu po slovech. */
+  .hero-aktuality .otazky-seznam {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-prazdne {
+    margin: 1rem 0 0;
+    color: var(--inkoust-tlum);
+  }
+
+  .hero-vse {
+    margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  }
+
+  /* Fotka si nese vlastní poměr stran — `<Image>` zapisuje `width`
+     a `height` z původního souboru, takže stránka při načtení neposkočí.
+     Rohy jsou ostré: zaoblení je vyhrazené kartám, fotka je obsah. */
   .hero-foto {
     width: 100%;
     height: auto;
     box-shadow: var(--stin);
   }
 
-  /* Claim je dvouhlasý: „Povídejte," nahoře velké, „my nasloucháme." pod tím
-     menší. Velikost druhého řádku je v `em`, tedy podílem prvního — takhle
-     se poměr drží i na mobilu, kde `--text-hero` spadne skoro na polovinu.
-     Kdyby měl každý řádek vlastní `clamp()`, poměr by se s šířkou okna
-     pohyboval a někde by se řádky srovnaly do stejné velikosti. */
-  .hero-claim {
-    max-width: 14ch;
-    margin: 0;
-    font-size: var(--text-hero);
-    font-weight: 650;
-    line-height: 0.95;
-    letter-spacing: -0.042em;
-    color: var(--sedozelena-text);
-  }
+  /* ---------- Kdo jsme ---------- */
 
-  .hero-claim-zacatek,
-  .hero-claim-konec {
-    display: block;
-  }
-
-  .hero-claim-konec {
-    font-size: 0.52em;
-    font-weight: 600;
-    /* Menší stupeň unese míň stažené prostrkání — v `-0.042em` vypadala
-       písmena slepená, protože záporné prostrkání se počítá z velikosti
-       písma a na menším řádku ubere poměrně víc. */
-    letter-spacing: -0.028em;
-    line-height: 1.1;
-    margin-top: 0.18em;
-  }
-
-  /* O kousek menší než `--text-velky`, ne o celý stupeň níž. Odstavce jsou
-     tu dva a v plné velikosti perexu přebíjely claim nad sebou; posunout je
-     rovnou na `--text-zakladni` by z nich zas udělalo běžný text stránky,
-     který v heru vypadá jako popiska. Proto podíl, ne jiný token — škála
-     se tím nerozšiřuje o devátý stupeň. */
-  /* Doraz je v `ch`, ne v procentech: řádek má mít pod osmdesát znaků,
-     jinak oko na konci řádku ztrácí, kde začíná další. Sloupec vedle fotky
-     je na tuhle míru i tak užší, takže se doraz projeví hlavně na širokém
-     displeji bez fotky. */
-  .hero-perex {
-    max-width: 42ch;
-    margin: clamp(1.4rem, 3vw, 2rem) 0 0;
-    font-size: calc(var(--text-velky) * 0.86);
-    line-height: 1.55;
-    color: var(--inkoust-tlum);
-  }
-
-  /* Odstavce uvnitř si nesmějí vzít odsazení od prohlížeče: nahoře by přidalo
-     mezeru k té, kterou už má obal, a mezi odstavci by při téhle velikosti
-     písma vznikla díra. Mezera je proto v `em`, tedy úměrná velikosti textu. */
-  .hero-perex p {
-    margin: 0;
-  }
-
-  .hero-perex p + p {
-    margin-top: 0.7em;
-  }
-
-  .hero-tlacitka {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-top: clamp(1.6rem, 3vw, 2.2rem);
-  }
-
-  /* ---------- Dvousloupcová sekce ---------- */
-
-  .dvojice {
-    display: grid;
-    gap: 1.5rem 3rem;
-  }
-
-  @media (min-width: 820px) {
-    .dvojice {
-      grid-template-columns: 1fr 1.15fr;
-      gap: 3.5rem;
-    }
-  }
-
-  .dvojice-text {
-    max-width: var(--sirka-textu);
+  /* Text stojí pod nadpisem přes celou šířku stránky — na přání týmu.
+     Dřív byl nadpis vlevo a text vedle něj vpravo. */
+  .kdo-text {
+    margin-top: 1.1rem;
   }
 
   /* ---------- Program ---------- */
 
+  /* Bez dorazu šířky: na přání týmu stojí nadpis na počítači na jednom
+     řádku. Na mobilu se zalomí sám, protože se tam na řádek nevejde. */
   .program-nadpis {
-    max-width: 20ch;
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
@@ -828,8 +718,13 @@ const prvni = kandidati.slice(0, 6);
   /* ---------- Mapa záměrů ---------- */
 
   .zamery h2 {
-    max-width: 22ch;
     margin-bottom: 1.1rem;
+  }
+
+  /* Na přání týmu přes celou šířku stránky — globální `.perex` má doraz
+     `--sirka-textu`, který tu ruší. */
+  .zamery .perex {
+    max-width: none;
   }
 
   .zamery-tlacitko {
