@@ -58,17 +58,26 @@ const formatDatum = new Intl.DateTimeFormat('cs-CZ', {
         <ol class="zpravy">
           {pripravene.map((z) => (
             <li class="zprava" id={`aktualita-${z.id}`}>
-              <time class="zprava-datum" datetime={z.data.datum.toISOString().slice(0, 10)}>
-                {formatDatum.format(z.data.datum)}
-              </time>
-              <h2 class="zprava-titulek">
-                {/* Odkaz sám na sebe: zprávu jde poslat dál přímo. */}
-                <a href={`#aktualita-${z.id}`}>{z.data.titulek}</a>
-              </h2>
-              <div class="zprava-text">
-                <z.Text />
-              </div>
-              <Prilohy prilohy={z.prilohy} />
+              {/* Rozbalovací, aby byl seznam přehledný i po desítce zpráv —
+                  jinak by starší zprávy ležely pod několika obrazovkami
+                  textu té nejnovější. `<details>` funguje i bez skriptu. */}
+              <details>
+                <summary>
+                  <span class="zprava-hlava">
+                    <time class="zprava-datum" datetime={z.data.datum.toISOString().slice(0, 10)}>
+                      {formatDatum.format(z.data.datum)}
+                    </time>
+                    <h2 class="zprava-titulek">{z.data.titulek}</h2>
+                  </span>
+                  <span class="zprava-sipka" aria-hidden="true" />
+                </summary>
+                <div class="zprava-obsah">
+                  <div class="zprava-text">
+                    <z.Text />
+                  </div>
+                  <Prilohy prilohy={z.prilohy} />
+                </div>
+              </details>
             </li>
           ))}
         </ol>
@@ -84,6 +93,20 @@ const formatDatum = new Intl.DateTimeFormat('cs-CZ', {
     </aside>
   </div>
 </Zaklad>
+
+<script>
+  /* Odkaz z úvodní stránky míří na `#aktualita-…`. Sbalená zpráva by se
+     po příchodu ukázala jen nadpisem, takže ji rozbalíme. Bez skriptu
+     se stránka jen posune na nadpis a zprávu si člověk otevře sám. */
+  function rozbalCil() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const detail = document.getElementById(id)?.querySelector('details');
+    if (detail) detail.open = true;
+  }
+  rozbalCil();
+  window.addEventListener('hashchange', rozbalCil);
+</script>
 
 <style>
   /* Perex má nad sebou vlastní mezeru: `.perex` ji globálně nemá a nadpis
@@ -107,7 +130,6 @@ const formatDatum = new Intl.DateTimeFormat('cs-CZ', {
 
   /* Stejná karta jako u otázek, aby obě stránky vypadaly jako jeden web. */
   .zprava {
-    padding: clamp(1.25rem, 3vw, 1.75rem);
     border: 1px solid var(--linka);
     border-left: 4px solid var(--sedozelena);
     border-radius: var(--radius);
@@ -121,25 +143,61 @@ const formatDatum = new Intl.DateTimeFormat('cs-CZ', {
     color: var(--inkoust-tlum);
   }
 
+  .zprava summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .zprava summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .zprava summary:hover .zprava-titulek {
+    text-decoration: underline;
+  }
+
+  .zprava-hlava {
+    flex: 1;
+    display: grid;
+    gap: 0.3rem;
+  }
+
   .zprava-titulek {
-    margin: 0.3rem 0 0;
+    margin: 0;
     font-size: var(--text-nadpis-3);
     line-height: 1.3;
   }
 
-  .zprava-titulek a {
-    color: inherit;
-    text-decoration: none;
+  /* Šipka kreslená rámečkem, ne znakem: znak by se v každém písmu
+     vysadil jinak velký a jinak vysoko. */
+  .zprava-sipka {
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.3rem;
+    border-right: 2px solid var(--sedozelena);
+    border-bottom: 2px solid var(--sedozelena);
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--prechod);
   }
 
-  .zprava-titulek a:hover {
-    text-decoration: underline;
+  .zprava details[open] .zprava-sipka {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  /* Odsazení, které dřív měla celá karta, teď nese zvlášť hlavička
+     a zvlášť obsah — jinak by klikací plocha nesahala k okraji karty. */
+  .zprava-obsah {
+    padding: 0 clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 1.75rem);
   }
 
   /* Šířka řádku omezená: dlouhá zpráva přes celou kartu měla na počítači
      kolem 140 znaků na řádek a oko se při návratu na další řádek ztrácelo. */
   .zprava-text {
-    margin-top: 0.9rem;
     max-width: 70ch;
     color: var(--inkoust-tlum);
   }
