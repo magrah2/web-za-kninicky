@@ -426,14 +426,49 @@ const prvni = kandidati.slice(0, 6);
     }
   }
 
+  /* Nadpis i odkaz „Všechny aktuality" jsou švestkové stejně jako zprávy
+     pod nimi — na přání týmu, celý blok aktualit v úvodu drží jednu barvu.
+     Ostatní nadpisy a tlačítka webu zůstávají v zelené škále. */
   .hero-aktuality h2 {
     margin: 0;
+    color: var(--svestkova);
+  }
+
+  .hero-vse .tlacitko-vedlejsi {
+    color: var(--svestkova);
+    border-color: color-mix(in srgb, var(--svestkova) 45%, transparent);
+  }
+
+  .hero-vse .tlacitko-vedlejsi:hover {
+    color: var(--svestkova);
+    border-color: var(--svestkova);
+    background: color-mix(in srgb, var(--svestkova) 7%, var(--plocha));
   }
 
   /* Ve sloupci vedle fotky jsou zprávy pod sebou — dvě vedle sebe by
      se do něj nevešly bez lámání nadpisu po slovech. */
   .hero-aktuality .otazky-seznam {
     grid-template-columns: 1fr;
+  }
+
+  /* Zprávy vedle fotky jsou švestkové — název, datum i pásek vlevo. Na přání
+     týmu jen tady: karty otázek níž mají stejný tvar, ale zůstávají zelené,
+     a na stránce /aktuality/ je barva taky původní. Najetí myší je taky
+     švestkové; společné pravidlo `:hover` u karet by jinak podbarvilo kartu
+     zeleně a vedle švestkového textu to vypadalo jako chyba. Podklad je
+     z tokenu namíchaný, ne nový odstín. */
+  .hero-aktuality .otazky-seznam a {
+    border-left-color: var(--svestkova);
+  }
+
+  .hero-aktuality .otazky-seznam a:hover {
+    border-color: var(--svestkova);
+    background: color-mix(in srgb, var(--svestkova) 7%, var(--plocha));
+  }
+
+  .hero-aktuality .otazky-text,
+  .hero-aktuality .aktuality-datum {
+    color: var(--svestkova);
   }
 
   .hero-prazdne {

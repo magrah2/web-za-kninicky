@@ -74,6 +74,13 @@
   --zelena-text: #3d7a24;  /* zelená jako text — logová má jen 2,9 : 1 */
   --zelena-jemna: #e6f2e0;
 
+  /* Švestková z fialových šatů na společné fotce kandidátky — jediná barva
+     mimo zelenou škálu, na přání týmu jako oživení. Je to akcent, ne druhá
+     hlavní barva: nese jen zprávy v úvodu vedle fotky (název, datum,
+     pásek), aby k ní oko došlo jako první. Na papíru 10,1 : 1, takže
+     smí i na text. Na tmavém pásu má jen 1,5 : 1 — tam nepatří. */
+  --svestkova: #66175c;
+
   --noc: #12211a;          /* tmavé pásy (mapa, průvodce volbami) */
   --noc-svetlejsi: #1d3527;
   --na-noci: #e7efe8;      /* text na tmavém pásu */

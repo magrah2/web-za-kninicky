@@ -82,6 +82,16 @@ přepočítat, ne hádat.
 2,9 : 1 — **na text se nikdy nesmí použít**, od toho je `--zelena-text`.
 Platí to i v logu: „Za" je proto tmavší zelenou.
 
+**Švestková `--svestkova` (`#66175c`) je jediná barva mimo zelenou škálu.**
+Je vzatá z fialových šatů na společné fotce a přibyla po volbách na přání
+týmu jako oživení. Nese jen blok aktualit v úvodu vedle fotky — nadpis
+„Aktuality", u zpráv název, datum a pásek, a tlačítko „Všechny aktuality".
+Vybíraly se tři odstíny vykreslené vedle sebe a tým chtěl
+nejtmavší, přesně podle fotky, a jen na úvodní stránce. Nerozšiřovat od
+oka: jakmile by byla švestková i na nadpisech, tlačítkách nebo jiných
+kartách, přestane být akcent a z webu budou dvě barevná schémata, která
+se perou. Na tmavém pásu má kontrast 1,5 : 1, tam nepatří vůbec.
+
 **Barvy témat na přeladění webu nečekaly.** `BARVA_TEMATU` v
 `src/lib/temata.ts` má pořád čtyři modré odstíny, takže ikony oblastí na
 šedozeleném webu svítí jako cizí prvek. Není to přehlédnutí: tytéž odstíny
