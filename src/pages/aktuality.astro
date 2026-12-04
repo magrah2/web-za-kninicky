@@ -197,9 +197,20 @@ const formatDatum = new Intl.DateTimeFormat('cs-CZ', {
 
   /* Šířka řádku omezená: dlouhá zpráva přes celou kartu měla na počítači
      kolem 140 znaků na řádek a oko se při návratu na další řádek ztrácelo. */
+  /* Barva i velikost jako u odrážek na /priority/ — na přání týmu, aby se
+     obě stránky četly stejně. Dřív byl text tlumeně šedý a na tak dlouhé
+     zprávě působil bledě. */
   .zprava-text {
     max-width: 70ch;
-    color: var(--inkoust-tlum);
+    color: var(--inkoust);
+  }
+
+  /* Na mobilu o stupeň menší písmo, stejný krok a stejný zlom jako na
+     /priority/ — v základní velikosti byla z dlouhé zprávy zeď textu. */
+  @media (max-width: 560px) {
+    .zprava-text {
+      font-size: var(--text-maly);
+    }
   }
 
   .zprava-text :global(p) {
